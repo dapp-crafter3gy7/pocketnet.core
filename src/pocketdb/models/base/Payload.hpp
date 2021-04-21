@@ -1,6 +1,11 @@
 #ifndef POCKETTX_PAYLOAD_HPP
 #define POCKETTX_PAYLOAD_HPP
 
+#include <string>
+#include <univalue.h>
+#include <utility>
+#include <utilstrencodings.h>
+
 namespace PocketTx {
 
 class Payload
@@ -21,7 +26,7 @@ public:
         Deserialize(src);
     }
 
-    void Deserialize(const UniValue& src) override
+    void Deserialize(const UniValue& src)
     {
         if (src.exists("lang"))
             SetLang(src["lang"].get_str());
