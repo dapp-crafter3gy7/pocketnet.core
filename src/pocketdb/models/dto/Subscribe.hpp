@@ -1,5 +1,11 @@
-#ifndef SRC_SUBSCRIBE_HPP
-#define SRC_SUBSCRIBE_HPP
+// Copyright (c) 2009-2010 Satoshi Nakamoto
+// Copyright (c) 2009-2018 Bitcoin developers
+// Copyright (c) 2018-2021 Pocketnet developers
+// Distributed under the Apache 2.0 software license, see the accompanying
+// https://www.apache.org/licenses/LICENSE-2.0
+
+#ifndef POCKETTX_SUBSCRIBE_HPP
+#define POCKETTX_SUBSCRIBE_HPP
 
 #include "pocketdb/models/base/Transaction.hpp"
 
@@ -11,25 +17,18 @@ namespace PocketTx
     public:
         ~Subscribe() = default;
 
-        Subscribe()
+        Subscribe(const UniValue &src) : base(src)
         {
             SetTxType(PocketTxType::SUBSCRIBE_ACTION);
+
+            assert(src.exists("address_to") && src["address_to"].isStr());
+            SetAddressTo(src["address_to"].get_str());
         }
 
-        void Deserialize(const UniValue &src) override
-        {
-        }
-
-//    [[nodiscard]] std::string* GetLang() const { return m_string1; }
-//    1void SetLang(std::string value) { m_string1 = new std::string(std::move(value)); }
-//
-//    [[nodiscard]] std::string* GetRootTxId() const { return m_string2; }
-//    1void SetRootTxId(std::string value) { m_string2 = new std::string(std::move(value)); }
-//
-//    [[nodiscard]] std::string* GetRelayTxId() const { return m_string3; }
-//    1void SetRelayTxId(std::string value) { m_string3 = new std::string(std::move(value)); }
+        [[nodiscard]] std::string* GetAddressTo() const { return m_string1; }
+        void SetAddressTo(std::string value) { m_string1 = new std::string(std::move(value)); }
     };
 
 } // namespace PocketTx
 
-#endif //SRC_SUBSCRIBE_HPP
+#endif //POCKETTX_SUBSCRIBE_HPP
