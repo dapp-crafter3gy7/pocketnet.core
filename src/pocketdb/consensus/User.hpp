@@ -8,6 +8,7 @@
 #define POCKETCONSENSUS_USER_HPP
 
 #include "pocketdb/consensus/Base.hpp"
+#include "pocketdb/pocketnet.h"
 
 namespace PocketConsensus
 {
