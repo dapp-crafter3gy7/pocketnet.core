@@ -53,6 +53,8 @@
 
 #include "pocketdb/pocketnet.h"
 #include "pocketdb/services/TransactionIndexer.hpp"
+#include "pocketdb/consensus/social/Helper.hpp"
+#include "pocketdb/consensus/Transaction.hpp"
 
 using WsServer = SimpleWeb::SocketServer<SimpleWeb::WS>;
 std::map<std::string, WSUser> WSConnections;
@@ -2487,10 +2489,11 @@ bool CChainState::ConnectBlock(const CBlock& block, CValidationState& state, CBl
         return state.DoS(100, error("%s: CheckQueue failed", __func__), REJECT_INVALID, "block-validation-failed");
 
     // -----------------------------------------------------------------------------------------------------------------
-    // TODO (brangr): build vector of Transactions
-    PocketnetConsensus::PocketBlock PocketBlock;
-    auto[validateOk, validateResult] = PocketnetConsensus::SocialConsensusHelper::Validate(PocketBlock);
-    if (!validateOk || validateResult != SocialConsensusResult::Success)
+    PocketHelpers::PocketBlock PocketBlock;
+
+    // TODO (brangr): build vector of Transactions !!!!!!!!!!!!!!!!!!!!!!
+
+    if (!PocketConsensus::SocialConsensusHelper::Validate(PocketBlock, pindex->nHeight))
         return state.DoS(100, error("ConnectBlock() : failed check social consensus - maybe database corrupted? Try relaunch with -reindex"));
 
     int64_t nTime5 = GetTimeMicros();
@@ -4859,11 +4862,10 @@ bool ProcessNewBlock(CValidationState& state,
 
         // Ensure that CheckBlock() passes before calling AcceptBlock, as
         // belt-and-suspenders.
-        ret = CheckBlock(*pblock, state, chainparams.GetConsensus());
+        ret &= CheckBlock(*pblock, state, chainparams.GetConsensus());
 
         // check pocket block with general pocketnet consensus rules
-        if (ret)
-            ret = PocketnetConsensus::TransactionConsensus::Validate(pocketBlock);
+        ret &= PocketConsensus::TransactionConsensus::Validate(pocketBlock);
 
         int64_t nTime3 = GetTimeMicros();
         nTimeVerify += nTime3 - nTime2;
