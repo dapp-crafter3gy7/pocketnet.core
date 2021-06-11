@@ -82,7 +82,7 @@ namespace PocketDb {
                     record.pushKV("deleted", true);
                 }
 
-                record.pushKV("edit", txHash != rootTxHash); //TODO (joni): Check
+                record.pushKV("edit", txHash != rootTxHash); //TODO (joni) (brangr): тут может быть разрулим типом транзакции
 
 
                 result.push_back(record);
