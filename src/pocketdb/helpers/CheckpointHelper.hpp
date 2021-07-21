@@ -10,9 +10,38 @@
 #ifndef POCKETHELPERS_CHECKPOINTS_HPP
 #define POCKETHELPERS_CHECKPOINTS_HPP
 
+#include "pocketdb/consensus/Base.hpp"
+
 namespace PocketHelpers
 {
     using namespace std;
+    using namespace PocketConsensus;
+
+    /*
+     *
+     * Checkpoints for inconsistent social consensus rules 
+     * 
+     */
+    class SocialCheckpoints
+    {
+    private:
+        // TxHash - Consensus check result code
+        map<string, SocialConsensusResult> _checkpoints;
+
+    public:
+
+        bool IsCheckpoint(const string& txHash, SocialConsensusResult code)
+        {
+            if (_checkpoints.find(txHash) == _checkpoints.end()) return false;
+            return _checkpoints[txHash] == code;
+        }
+
+        SocialCheckpoints()
+        {
+            _checkpoints.emplace("d2787346ff8c37e3a3cc428689b757b3550b6ea608b15cddd5554d1e9dac2531", SocialConsensusResult_ChangeInfoLimit);
+        }
+    };
+
 
     /*
      *
@@ -102,6 +131,7 @@ namespace PocketHelpers
             _checkpoints.emplace(413662, "1b4fa351d7e89b659daf9b9fd8f4e0c9cdfaf7b9b393b61e32fb4cee55b980cc");
         }
     };
+
 
     /*
      *
