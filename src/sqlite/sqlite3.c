@@ -12825,9 +12825,13 @@ struct fts5_api {
 ** which means the cache size is limited to 2048000 bytes of memory.
 ** IMPLEMENTATION-OF: R-48205-43578 The default suggested cache size can be
 ** altered using the SQLITE_DEFAULT_CACHE_SIZE compile-time options.
+**
+** POCKETNET CORE: Increased maximum page cache size to 400MB.  Experimentation
+** shows values of 400MB achieve 99% cache hit rate during node sync while preventing
+** cache spill. 
 */
 #ifndef SQLITE_DEFAULT_CACHE_SIZE
-# define SQLITE_DEFAULT_CACHE_SIZE  -2000
+# define SQLITE_DEFAULT_CACHE_SIZE  -400000
 #endif
 
 /*
