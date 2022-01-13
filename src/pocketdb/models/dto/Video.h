@@ -5,18 +5,17 @@
 #ifndef POCKETTX_VIDEO_H
 #define POCKETTX_VIDEO_H
 
-#include "pocketdb/models/dto/Content.h"
+#include "pocketdb/models/dto/Post.h"
 
 namespace PocketTx
 {
     using namespace std;
 
-    class Video : public Content
+    class Video : public Post
     {
     public:
         Video();
         Video(const CTransactionRef& tx);
-        shared_ptr<UniValue> Serialize() const override;
     };
 
 } // namespace PocketTx
