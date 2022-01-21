@@ -12826,11 +12826,10 @@ struct fts5_api {
 ** IMPLEMENTATION-OF: R-48205-43578 The default suggested cache size can be
 ** altered using the SQLITE_DEFAULT_CACHE_SIZE compile-time options.
 **
-** POCKETNET CORE: Increased maximum page cache size to 500MB which can be
-** configured from the pocketcoind command line.  Default is 5mb.
+** Default is 5mb.
 */
 #ifndef SQLITE_DEFAULT_CACHE_SIZE
-# define SQLITE_DEFAULT_CACHE_SIZE  -5000000
+# define SQLITE_DEFAULT_CACHE_SIZE  -5000
 #endif
 
 /*
