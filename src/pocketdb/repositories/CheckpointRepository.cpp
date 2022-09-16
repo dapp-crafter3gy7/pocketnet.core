@@ -46,8 +46,8 @@ namespace PocketDb
     {
         // TxHash, TxType, Code
         _socialCheckpoints.emplace_back("30064229865e5f18d51725e3c3339facae0bfecd35b0e5a92e9dc1a168748439", 100, 50);
-        _socialCheckpoints.emplace_back("45ad6c18c67717ab02c658e5153cbc97e3e7be9ed964739bb3a6181f89973b52", 100, 50);
         _socialCheckpoints.emplace_back("d2787346ff8c37e3a3cc428689b757b3550b6ea608b15cddd5554d1e9dac2531", 100, 50);
+        _socialCheckpoints.emplace_back("45ad6c18c67717ab02c658e5153cbc97e3e7be9ed964739bb3a6181f89973b52", 100, 50);
         _socialCheckpoints.emplace_back("f7b3a4a6c9c216f72e82cefcc11da9a747cc4980a690efa0d51b6a28d134d46f", 100, 11);
         _socialCheckpoints.emplace_back("d53997af512427f4cef0a709fde76e28478f225d0219e2c29c31947efbce7f5b", 100, 11);
         _socialCheckpoints.emplace_back("3efb8d2195dc8e180110cadd8b31025c1246d7b18ac0e78ec035151a363a6e4f", 100, 11);
@@ -62,6 +62,8 @@ namespace PocketDb
         _socialCheckpoints.emplace_back("16b4413b9e9f7b6751535536d2d4f79320e676c3dce6a51d2a025d5afd914777", 100, 19);
         _socialCheckpoints.emplace_back("b7ca6990b7a194b00dbdef427e4e5066493d495a04b08d7215c7535ab70ba5e6", 100, 19);
         _socialCheckpoints.emplace_back("9229b3c2d002cbf4bd9fc79037cba61067ab3a2ae1e423bce194fc14738d9a98", 100, 19);
+        _socialCheckpoints.emplace_back("30064229865e5f18d51725e3c3339facae0bfecd35b0e5a92e9dc1a168748439", 100, 18);
+        _socialCheckpoints.emplace_back("d2787346ff8c37e3a3cc428689b757b3550b6ea608b15cddd5554d1e9dac2531", 100, 18);
         _socialCheckpoints.emplace_back("45ad6c18c67717ab02c658e5153cbc97e3e7be9ed964739bb3a6181f89973b52", 100, 18);
         _socialCheckpoints.emplace_back("caba0de8cff0173c3777896a79bfdf4d7227b8dcfb9f10df249601e6c148c436", 100, 18);
         _socialCheckpoints.emplace_back("aba1c17900f74fb09ce09316ede13927c292172fe6aceabf0ef3638309f715b7", 100, 18);
