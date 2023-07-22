@@ -6,14 +6,9 @@
 
 namespace PocketDb
 {
-    CheckpointRepository::CheckpointRepository(NetworkId network)
-    {
-        _network = network;
-    }
-
     bool CheckpointRepository::IsSocialCheckpoint(const string& txHash, TxType txType, int code)
     {
-        CheckpointSocialDb _checkpointsSocialDb(_network);
+        CheckpointSocialDb _checkpointsSocialDb(Params().NetworkID());
         auto checkpoints = _checkpointsSocialDb.Checkpoints();
         if (find_if(checkpoints.begin(), checkpoints.end(), [&](const tuple<string, int, int>& e) {
             return get<0>(e) == txHash && get<1>(e) == txType && get<2>(e) == code;
@@ -25,7 +20,7 @@ namespace PocketDb
 
     bool CheckpointRepository::IsLotteryCheckpoint(int height, const string& hash)
     {
-        CheckpointLotteryDb _checkpointsLotteryDb(_network);
+        CheckpointLotteryDb _checkpointsLotteryDb(Params().NetworkID());
         auto checkpoints = _checkpointsLotteryDb.Checkpoints();
         if (find_if(checkpoints.begin(), checkpoints.end(), [&](const tuple<int, string>& e) {
             return get<0>(e) == height && get<1>(e) == hash;
@@ -37,7 +32,7 @@ namespace PocketDb
 
     bool CheckpointRepository::IsOpReturnCheckpoint(const string& txHash, const string& hash)
     {
-        CheckpointOpReturnDb _opReturnCheckpoints(_network);
+        CheckpointOpReturnDb _opReturnCheckpoints(Params().NetworkID());
         auto checkpoints = _opReturnCheckpoints.Checkpoints();
         if (find_if(checkpoints.begin(), checkpoints.end(), [&](const tuple<string, string>& e) {
             return get<0>(e) == txHash && get<1>(e) == hash;
