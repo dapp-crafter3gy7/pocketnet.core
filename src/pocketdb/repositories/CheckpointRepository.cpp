@@ -8,7 +8,7 @@ namespace PocketDb
 {
     bool CheckpointRepository::IsSocialCheckpoint(const string& txHash, TxType txType, int code)
     {
-        CheckpointSocialDb _checkpointsSocialDb;
+        CheckpointSocialDb _checkpointsSocialDb(Params().NetworkID());
         auto checkpoints = _checkpointsSocialDb.Checkpoints();
         if (find_if(checkpoints.begin(), checkpoints.end(), [&](const tuple<string, int, int>& e) {
             return get<0>(e) == txHash && get<1>(e) == txType && get<2>(e) == code;
@@ -20,7 +20,7 @@ namespace PocketDb
 
     bool CheckpointRepository::IsLotteryCheckpoint(int height, const string& hash)
     {
-        CheckpointLotteryDb _checkpointsLotteryDb;
+        CheckpointLotteryDb _checkpointsLotteryDb(Params().NetworkID());
         auto checkpoints = _checkpointsLotteryDb.Checkpoints();
         if (find_if(checkpoints.begin(), checkpoints.end(), [&](const tuple<int, string>& e) {
             return get<0>(e) == height && get<1>(e) == hash;
@@ -32,7 +32,7 @@ namespace PocketDb
 
     bool CheckpointRepository::IsOpReturnCheckpoint(const string& txHash, const string& hash)
     {
-        CheckpointOpReturnDb _opReturnCheckpoints;
+        CheckpointOpReturnDb _opReturnCheckpoints(Params().NetworkID());
         auto checkpoints = _opReturnCheckpoints.Checkpoints();
         if (find_if(checkpoints.begin(), checkpoints.end(), [&](const tuple<string, string>& e) {
             return get<0>(e) == txHash && get<1>(e) == hash;
@@ -42,7 +42,7 @@ namespace PocketDb
         return false;
     }
 
-    CheckpointSocialDb::CheckpointSocialDb()
+    void CheckpointSocialDb::InitMain()
     {
         // TxHash, TxType, Code
         _socialCheckpoints.emplace_back("30064229865e5f18d51725e3c3339facae0bfecd35b0e5a92e9dc1a168748439", 100, 50);
@@ -363,7 +363,12 @@ namespace PocketDb
         _socialCheckpoints.emplace_back("6fcad0f123d4781dd846076a705aadd9c4f347920a76d88dfbe9905777afb8ae", 303, 8);
     }
 
-    CheckpointLotteryDb::CheckpointLotteryDb()
+    void CheckpointSocialDb::InitTest()
+    {
+        // TxHash, TxType, Code
+    }
+
+    void CheckpointLotteryDb::InitMain()
     {
         // Height, Hash
         _lotteryCheckpoints.emplace_back(355728, "ff718a5f0d8fb33aa5454a77cb34d0d009a421a86ff67e81275c68a9220f0ecd");
@@ -434,7 +439,12 @@ namespace PocketDb
         _lotteryCheckpoints.emplace_back(413662, "1b4fa351d7e89b659daf9b9fd8f4e0c9cdfaf7b9b393b61e32fb4cee55b980cc");
     }
 
-    CheckpointOpReturnDb::CheckpointOpReturnDb()
+    void CheckpointLotteryDb::InitTest()
+    {
+        // Height, Hash
+    }
+
+    void CheckpointOpReturnDb::InitMain()
     {
         // TxHash, Hash
         _opReturnCheckpoints.emplace_back("30064229865e5f18d51725e3c3339facae0bfecd35b0e5a92e9dc1a168748439", "fcb03eba29fa3f819a7314a1790b5ff8e6aa24382c2b6e4d0af762264f0908ec");
@@ -55606,6 +55616,12 @@ namespace PocketDb
         _opReturnCheckpoints.emplace_back("6c15871b8bf9b4eab68b1da6a46de243f4a2f46eb57db955acb23013349432a4", "1e1f6cbf7de7c24f7b6c337faa3f4ef321fc2952e9034f55af2fa0ca314b1737");
         _opReturnCheckpoints.emplace_back("31f411d9311e246890300d66369f7b77a2ded2fc5894e51c71f56715e0910f5e", "0be1201e65f9cbd1a3f417669f8553ebbcf360a7423e7384b03a81750ea5e5d8");
         _opReturnCheckpoints.emplace_back("fe89970ab1bef4c0cda1c073322141b9a729d7957f83bae506a4c68c90c97a8e", "8aa0149bc23622060f534f7e6973ae523b511410f253b270bd8d71faf191bafe");
+    }
+
+    void CheckpointOpReturnDb::InitTest()
+    {
+        // TxHash, Hash
+        _opReturnCheckpoints.emplace_back("e08ff84b87074bb2587ebc85b4e35968ce60917a4c3f3971a6d58a1be985cfe5", "eb03e4270fc3fdda794539e19ce168bf52af612259b9d16ed325d31966e94fb7");
     }
 
 }
